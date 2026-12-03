@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block body %}
+<section class="auth-layout">
+  <div class="auth-showcase">
+    <div class="auth-logo"><span class="logo-mark">A</span><span>Adaptive<span class="brand-accent">Learn</span></span></div>
+    <div class="showcase-content">
+      <span class="eyebrow">YOUR FUTURE. YOUR PACE.</span>
+      <h1>Learning that<br><span class="gradient-text">adapts to you.</span></h1>
+      <p>Build confidence, strengthen your skills, and turn every attempt into progress.</p>
+      <div class="feature-list">
+        <div><span class="feature-icon">✦</span><span><b>Personalized learning</b><small>Study at a pace that works for you.</small></span></div>
+        <div><span class="feature-icon">↗</span><span><b>Progress that matters</b><small>Track your growth as you learn.</small></span></div>
+        <div><span class="feature-icon">◎</span><span><b>Smarter practice</b><small>Know what to review next.</small></span></div>
+      </div>
+    </div>
+    <div class="showcase-foot">MADE FOR CURIOUS MINDS <span>•</span> POWERED BY AI</div>
+  </div>
+  <div class="auth-main">
+    <div class="auth-card">
+      <div class="auth-mobile-logo"><span class="logo-mark">A</span><span>Adaptive<span class="brand-accent">Learn</span></span></div>
+      <span class="eyebrow">{{ 'GET STARTED' if mode=='register' else 'WELCOME BACK' }}</span>
+      <h2>{{'Create your account' if mode=='register' else 'Sign in to continue'}}</h2>
+      <p class="auth-intro">{{'Join AdaptiveLearn and make every study session count.' if mode=='register' else 'Your personalized learning journey starts here.'}}</p>
+      <form method="post">
+        {% if mode=='register' %}<label for="name">Full name</label><input id="name" class="field" name="name" placeholder="Enter your name" autocomplete="name" required><label for="role">I am a</label><select id="role" class="field" name="role"><option value="student">Student</option><option value="faculty">Faculty / Teacher</option></select>{% endif %}
+        <label for="email">Email address</label><input id="email" class="field" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <label for="password">Password</label><input id="password" class="field" type="password" name="password" placeholder="Enter your password" autocomplete="{{ 'new-password' if mode=='register' else 'current-password' }}" {% if mode=='register' %}minlength="6"{% endif %} required>
+        {% if mode=='register' %}<p class="form-note">Use at least 6 characters for your password.</p>{% endif %}
+        <button class="primary auth-submit" type="submit">{{'Create account' if mode=='register' else 'Sign in'}}</button>
+      </form>
+      <p class="auth-switch">{% if mode=='register' %}Already have an account? <a href="{{url_for('login')}}">Sign in</a>{% else %}New to AdaptiveLearn? <a href="{{url_for('register')}}">Create an account</a>{% endif %}</p>
+    </div>
+    <div class="auth-legal">AdaptiveLearn demo <span>•</span> Personalized learning, one step at a time.</div>
+  </div>
+</section>
+{% endblock %}
